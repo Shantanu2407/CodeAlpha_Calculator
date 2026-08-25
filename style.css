@@ -1,0 +1,410 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    font-family: Arial, Helvetica, sans-serif;
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(55, 87, 125, 0.25),
+            transparent 42%
+        ),
+        linear-gradient(
+            135deg,
+            #071225,
+            #111e34 55%,
+            #071225
+        );
+    color: #fff;
+}
+
+
+/* =========================
+   CALCULATOR
+========================= */
+
+.calculator {
+    width: min(520px, 100%);
+    padding: 24px 22px 0;
+    border: 1px solid rgba(190, 210, 235, 0.55);
+    border-radius: 24px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(37, 53, 77, 0.96),
+            rgba(22, 37, 59, 0.96)
+        );
+    box-shadow: 0 25px 55px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.calculator-header {
+    margin: 0 18px 18px;
+}
+
+.calculator-header h1 {
+    font-size: 28px;
+    line-height: 1.1;
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+}
+
+.calculator-header span {
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 15px;
+}
+
+
+/* =========================
+   DISPLAY
+========================= */
+
+.display {
+    min-height: 105px;
+    margin: 0 0 18px;
+    padding: 16px 20px;
+
+    border: 1px solid rgba(150, 175, 205, 0.35);
+    border-radius: 17px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #07101e,
+            #020812
+        );
+
+    box-shadow:
+        inset 0 2px 12px rgba(0, 0, 0, 0.28);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    text-align: right;
+    overflow: hidden;
+}
+
+
+/* Previous calculation */
+
+#previous-display {
+    min-height: 21px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 16px;
+    word-break: break-all;
+}
+
+
+/* Current result */
+
+#current-display {
+    margin-top: 4px;
+    font-size: 42px;
+    font-weight: 500;
+    line-height: 1.1;
+    word-break: break-all;
+}
+
+
+/* =========================
+   BUTTON GRID
+========================= */
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+    height: 62px;
+
+    border: 1px solid rgba(190, 205, 225, 0.15);
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #4a5a71,
+            #39495f
+        );
+
+    color: #fff;
+
+    font-size: 21px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 10px rgba(0, 0, 0, 0.18);
+
+    transition:
+        transform 0.12s ease,
+        filter 0.12s ease;
+}
+
+
+/* Hover */
+
+button:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+}
+
+
+/* Click */
+
+button:active {
+    transform: scale(0.95);
+}
+
+
+/* =========================
+   SPECIAL BUTTONS
+========================= */
+
+
+/* AC + DEL */
+
+.function {
+    background:
+        linear-gradient(
+            145deg,
+            #ef3d37,
+            #cf2926
+        );
+}
+
+
+/* Percentage */
+
+.utility {
+    background:
+        linear-gradient(
+            145deg,
+            #52627a,
+            #414f65
+        );
+}
+
+
+/* Operators */
+
+.operator {
+    background:
+        linear-gradient(
+            145deg,
+            #ff971d,
+            #ed7600
+        );
+}
+
+
+/* Equals */
+
+.equals {
+    background:
+        linear-gradient(
+            145deg,
+            #25c56d,
+            #0eaa58
+        );
+}
+
+
+/* Zero button */
+
+.zero {
+    grid-column: span 2;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.credit {
+    margin: 20px -22px 0;
+    padding: 18px 22px 20px;
+
+    border-top: 1px solid rgba(190, 210, 235, 0.32);
+
+    text-align: center;
+}
+
+
+/* Credit line */
+
+.credit-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+
+/* Decorative lines */
+
+.credit-line span {
+    width: 32px;
+    height: 1px;
+
+    background: rgba(190, 210, 235, 0.5);
+
+    position: relative;
+}
+
+
+/* Small dots */
+
+.credit-line span::after {
+    content: "";
+
+    position: absolute;
+
+    right: -3px;
+    top: -2px;
+
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+
+    background: rgba(190, 210, 235, 0.7);
+}
+
+
+/* Credit text */
+
+.credit-line p {
+    color: rgba(255, 255, 255, 0.9);
+
+    font-size: 14px;
+
+    white-space: nowrap;
+}
+
+
+/* Keyboard hint */
+
+.keyboard-hint {
+    margin-top: 10px;
+
+    color: rgba(255, 255, 255, 0.58);
+
+    font-size: 12px;
+}
+
+
+/* Keyboard icon */
+
+.keyboard-icon {
+    display: inline-block;
+
+    margin-left: 3px;
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .calculator {
+        width: 100%;
+        padding: 20px 16px 0;
+        border-radius: 20px;
+    }
+
+    .calculator-header {
+        margin: 0 6px 15px;
+    }
+
+    .calculator-header h1 {
+        font-size: 24px;
+    }
+
+    .calculator-header span {
+        font-size: 14px;
+    }
+
+    .display {
+        min-height: 95px;
+        padding: 14px 16px;
+        margin-bottom: 14px;
+    }
+
+    #previous-display {
+        font-size: 14px;
+    }
+
+    #current-display {
+        font-size: 34px;
+    }
+
+    .buttons {
+        gap: 8px;
+    }
+
+    button {
+        height: 54px;
+        border-radius: 12px;
+        font-size: 19px;
+    }
+
+    .credit {
+        margin-left: -16px;
+        margin-right: -16px;
+
+        padding-left: 16px;
+        padding-right: 16px;
+
+        margin-top: 16px;
+        padding-top: 15px;
+        padding-bottom: 17px;
+    }
+
+    .credit-line {
+        gap: 7px;
+    }
+
+    .credit-line span {
+        width: 20px;
+    }
+
+    .credit-line p {
+        font-size: 11px;
+    }
+
+    .keyboard-hint {
+        margin-top: 8px;
+        font-size: 10px;
+    }
+}
